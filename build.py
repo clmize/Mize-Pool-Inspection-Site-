@@ -69,8 +69,10 @@ def page(path, title, desc, body, schema=None):
 <meta property="og:url" content="{canonical}">
 <meta property="og:type" content="website">
 {'<meta property="og:image" content="' + SITE + '/assets/logo.png">' if HAS_LOGO else ''}
-<meta name="theme-color" content="#0f2942">
-<link rel="icon" href="{'/assets/logo.png' if HAS_LOGO else '/assets/favicon.svg'}">
+<meta name="theme-color" content="#0c131d">
+<link rel="icon" href="{'/assets/favicon.png' if HAS_LOGO else '/assets/favicon.svg'}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Saira+Condensed:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 {ld}
 </head>
@@ -78,7 +80,7 @@ def page(path, title, desc, body, schema=None):
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/">{MARK}<span class="brand-name">Mize Pool Inspection<small>Chattanooga, TN</small></span></a>
+    <a class="brand" href="/">{MARK}<span class="brand-name">Mize Pool<small>Inspection</small></span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" onclick="var n=document.getElementById('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
     <nav class="nav" id="nav">{nav}<a class="btn btn-primary btn-sm" href="{BOOK}">Book an inspection</a></nav>
   </div>
@@ -90,7 +92,7 @@ def page(path, title, desc, body, schema=None):
   <div class="wrap">
     <div class="cols">
       <div>
-        <h4>Mize Pool Inspection</h4>
+        <img class="footer-logo" src="/assets/logo-full.jpg" alt="Mize Pool Inspection logo" width="190" height="161" loading="lazy">
         <p style="margin:0 0 12px">Independent pool and spa inspections for Chattanooga homebuyers, homeowners and agents. Certified Pool Inspector (CPI) and Certified Pool &amp; Spa Operator (CPO). We never sell repairs.</p>
         <p style="margin:0"><a href="tel:{PHONE_RAW}">{PHONE}</a> · call or text<br><a href="mailto:{EMAIL}">{EMAIL}</a></p>
       </div>
@@ -229,7 +231,7 @@ home = f"""
   <div class="wrap">
     <div>
       <span class="eyebrow">Chattanooga, TN · CPI &amp; CPO certified</span>
-      <h1>Know exactly what you're buying before you close.</h1>
+      <h1>Know exactly what you're buying <span class="g">before you close.</span></h1>
       <p class="lead">Independent pool and spa inspections for homebuyers, homeowners and real estate agents across Chattanooga and North Georgia.</p>
       <div class="ctas"><a class="btn btn-gold" href="{BOOK}">Book an inspection</a><a class="btn btn-ghost" href="/pool-inspection-services-pricing">See packages &amp; pricing</a></div>
       <div class="trust"><span>✓ 13+ years in the pool industry</span><span>✓ No repair upsells</span><span>✓ Report in 1 business day</span></div>
@@ -242,7 +244,7 @@ home = f"""
         <li>✓ Safety and drain cover check</li>
         <li>✓ Photo report with a clear summary</li>
       </ul>
-      <p style="margin:16px 0 0;font-size:14px;color:#cbd5e1">Packages from <strong style="color:#fff">$275</strong></p>
+      <p style="margin:16px 0 0;font-size:14px;color:#cbd5e1">Packages from <strong style="color:#21e3da">$275</strong></p>
     </div>
   </div>
   <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 30 C240 60 480 0 720 25 C960 50 1200 10 1440 30 L1440 60 L0 60Z" fill="#fff"/></svg>
