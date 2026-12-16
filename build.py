@@ -3,6 +3,7 @@
 Run:  python3 build.py
 Edit the content below, run again, and commit. Vercel serves the folder as-is.
 """
+import hashlib
 import json
 import os
 from html import escape
@@ -13,6 +14,7 @@ PHONE = "(423) 619-9310"
 PHONE_RAW = "+14236199310"
 EMAIL = "clmize@mizepoolinspection.com"
 BOOK = "/book"  # Vercel sends this to the PoolVerse booking link (see vercel.json)
+CSS_V = hashlib.md5(open(os.path.join(ROOT, "assets", "site.css"), "rb").read()).hexdigest()[:8]
 HAS_SAMPLE = os.path.exists(os.path.join(ROOT, "sample-report.pdf"))
 HAS_LOGO = os.path.exists(os.path.join(ROOT, "assets", "logo.png"))
 AREAS = ["Chattanooga", "Hixson", "Ooltewah", "East Brainerd", "Red Bank", "East Ridge", "Soddy-Daisy", "Signal Mountain", "Lookout Mountain", "Cleveland", "North Georgia"]
@@ -74,7 +76,7 @@ def page(path, title, desc, body, schema=None):
 <link rel="icon" href="{'/assets/favicon.png' if HAS_LOGO else '/assets/favicon.svg'}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Saira+Condensed:wght@300;400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={CSS_V}">
 {ld}
 </head>
 <body>
@@ -426,7 +428,7 @@ page("/commercial-pool-safety-compliance-audits", "Commercial Pool Safety Audits
 
 # ---------- Sample report ----------
 sample_body = (
-    f"""<object class="embed" data="/sample-report.pdf#view=FitH" type="application/pdf"><p>Your browser can't show the PDF here. <a href="/sample-report.pdf">Open the sample report</a>.</p></object>
+    f"""<object class="embed" data="/sample-report.pdf?v=4#view=FitH" type="application/pdf"><p>Your browser can't show the PDF here. <a href="/sample-report.pdf">Open the sample report</a>.</p></object>
 <p style="text-align:center;margin-top:16px"><a class="btn btn-line" href="/sample-report.pdf" target="_blank" rel="noopener">Open or download the PDF</a></p>"""
     if HAS_SAMPLE
     else f"""<div class="split"><div>{REPORT_MOCK}</div><div><h2>Want to see a full report?</h2><p class="sub">Call, text or email and we'll send you a complete sample report from a real inspection, with personal details removed.</p><p style="margin-top:16px"><a class="btn btn-primary" href="mailto:{EMAIL}?subject=Sample%20pool%20inspection%20report">Email me a sample</a></p></div></div>"""
