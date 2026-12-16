@@ -27,6 +27,7 @@ NAV = [
     ("/common-pool-inspection-findings", "Real Findings"),
     ("/pool-inspection-faqs-chattanooga-pool-inspection-questions-answered", "FAQs"),
     ("/sample-report", "Sample Report"),
+    ("/about-us#poolverse", "PoolVerse"),
     ("/about-us", "About"),
     ("/contact-us", "Contact"),
 ]
@@ -563,7 +564,7 @@ about = f"""
     <figure class="cert">{photo(IMG + "cert-cpo.jpg", "Certified Pool & Spa Operator certificate for Courtney Mize", "16/9", "object-fit:contain;background:#fff")}<figcaption><strong>CPO</strong> · Certified Pool &amp; Spa Operator</figcaption></figure>
   </div>
 </div></section>
-<section class="pv"><div class="wrap split">
+<section class="pv" id="poolverse"><div class="wrap split">
   <div>
     <span class="eyebrow" style="color:var(--blue)">Introducing</span>
     <div class="pv-brand"><img src="/assets/img/poolverse-logo.png" alt="PoolVerse logo" width="76" height="76"><div><strong>PoolVerse</strong><span>Pool inspection software, built by Courtney Mize</span></div></div>
@@ -639,7 +640,7 @@ find = f"""
 page("/common-pool-inspection-findings", "Common Pool Inspection Findings | Mize Pool Inspection", "Real problems found during pool inspections in the Chattanooga area, with photos: drain covers, leaks, cracked equipment, liners, grout and more.", find)
 
 # ---------- SEO files ----------
-paths = ["/"] + [h for h, _ in NAV if h != "/"]
+paths = ["/"] + [h for h, _ in NAV if h != "/" and "#" not in h]
 with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for p in dict.fromkeys(paths):
