@@ -499,7 +499,7 @@ find = f"""
 page("/common-pool-inspection-findings", "Common Pool Inspection Findings | Mize Pool Inspection", "The most common problems found during pool inspections in the Chattanooga area and why they matter.", find)
 
 # ---------- SEO files ----------
-paths = ["/"] + [h for h, _ in NAV if h != "/"] + ["/pool-inspection-faqs-chattanooga-pool-inspection-questions-answered", "/common-pool-inspection-findings"]
+paths = ["/"] + [h for h, _ in NAV if h != "/"] + ["/pool-inspection-faqs-chattanooga-pool-inspection-questions-answered"]
 with open(os.path.join(ROOT, "sitemap.xml"), "w") as f:
     f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
     for p in dict.fromkeys(paths):
