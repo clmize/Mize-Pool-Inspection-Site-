@@ -530,7 +530,7 @@ sample_body = (
     else f"""<div class="split"><div>{REPORT_MOCK}</div><div><h2>Want to see a full report?</h2><p class="sub">Call, text or email and we'll send you a complete sample report.</p></div></div>"""
 )
 sample = f"""
-<section class="page-hero"><div class="wrap"><span class="eyebrow">Sample report</span><h1>See what you'll get</h1><p>Every finding photographed and rated, with a plain-English summary up front. Delivered within one business day.</p></div></section>
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Sample report</span><h1>See what you'll get</h1><p>Every finding photographed and rated, with a plain-English summary up front. Delivered within one business day, built with PoolVerse, the inspection software Courtney created.</p></div></section>
 <section><div class="wrap">{sample_body}</div></section>
 {CTA}
 """
@@ -562,6 +562,22 @@ about = f"""
     <figure class="cert">{photo(IMG + "cert-cpi.jpg", "CPI Certified Pool Inspector certificate for Courtney Mize", "16/9", "object-fit:contain;background:#fff")}<figcaption><strong>CPI</strong> · Certified Pool Inspector</figcaption></figure>
     <figure class="cert">{photo(IMG + "cert-cpo.jpg", "Certified Pool & Spa Operator certificate for Courtney Mize", "16/9", "object-fit:contain;background:#fff")}<figcaption><strong>CPO</strong> · Certified Pool &amp; Spa Operator</figcaption></figure>
   </div>
+</div></section>
+<section class="dark"><div class="wrap split">
+  <div>
+    <span class="eyebrow">Built by an inspector</span>
+    <h2>I built my own inspection software: PoolVerse</h2>
+    <p>After years of using generic home-inspection tools that weren't made for pools, I built my own. <strong>PoolVerse</strong> is the inspection and pool-service platform I designed from the ground up, around how a pool actually gets inspected.</p>
+    <p style="margin-top:12px">It's what powers every Mize Pool Inspection report, and it's why you get your report so fast:</p>
+    <ul class="checks light" style="margin-top:14px">
+      <li>A pool-specific checklist that covers structure, equipment, safety and leaks</li>
+      <li>Photos attached to every finding, with clear ratings and a plain-English summary</li>
+      <li>Equipment identified with age and expected lifespan</li>
+      <li>Leak test results and water chemistry built right into the report</li>
+    </ul>
+    <p style="margin-top:18px"><a class="btn btn-gold" href="/sample-report">See a sample report</a> <a class="btn btn-ghost" href="https://www.poolversepro.com" target="_blank" rel="noopener">Learn about PoolVerse</a></p>
+  </div>
+  <div>{REPORT_MOCK}</div>
 </div></section>
 <section><div class="wrap split">
   <div>
