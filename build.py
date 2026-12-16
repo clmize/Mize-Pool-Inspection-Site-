@@ -225,6 +225,8 @@ covers = [
     ("shield", "Safety", "Drain covers, barriers, ladders, rails, covers and alarms."),
     ("flask", "Water chemistry", "Full lab-style panel in the Comprehensive package."),
     ("tag", "Spa systems", "Spa shell, jets, heater and controls when present."),
+    ("badge", "Electrical bonding", "Visual check of bonding and grounding at the equipment and pool."),
+    ("scale", "Safety compliance", "Barriers, gates and anti-entrapment items against current standards."),
 ]
 home = f"""
 <section class="hero">
@@ -392,18 +394,29 @@ page("/sample-report", "Sample Pool Inspection Report | Mize Pool Inspection", "
 
 # ---------- About ----------
 about = f"""
-<section class="page-hero"><div class="wrap"><span class="eyebrow">About</span><h1>Hi, I'm Courtney Mize.</h1><p>Owner and lead inspector of Mize Pool Inspection.</p></div></section>
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Our story</span><h1>Hi, I'm Courtney Mize.</h1><p>Owner and lead inspector of Mize Pool Inspection, a locally owned company in Chattanooga, Tennessee.</p></div></section>
 <section><div class="wrap split">
   <div>
-    <h2>13 years in pools, now working only for you</h2>
-    <p class="sub">I've spent more than 13 years in the pool industry, from weekly cleaning and maintenance to running service operations. I started Mize Pool Inspection because buyers deserved an independent inspector who knows pools inside and out and has nothing to sell them.</p>
-    <p class="sub" style="margin-top:14px">I don't do repairs or sell equipment. My job is to tell you the truth about the pool, clearly and with photos, so you can make a confident decision.</p>
+    <h2>Why I started Mize Pool Inspection</h2>
+    <p class="sub">I've spent about 13 years in the pool industry. I started out cleaning and maintaining pools, moved into repairs and equipment, and eventually managed service operations. Along the way I saw the same thing happen over and over: people bought homes with pools without anyone taking a real, independent look at them first.</p>
+    <p class="sub" style="margin-top:14px">Most pool professionals focus on service or construction. A general home inspection usually gives the pool a quick glance at best. When a house is under contract and the clock is running, buyers had nowhere to turn for an honest, detailed answer about the pool. That's the gap I built this company to fill.</p>
+    <p class="sub" style="margin-top:14px">So I made it simple: I inspect, I document everything with photos, and I explain it in plain language. I don't do repairs and I don't sell service plans, so nothing in your report is there to make me money later. You get the truth about the pool and the confidence to make your decision.</p>
+    <h3 style="margin-top:28px">What you can count on</h3>
+    <ul class="checks">
+      <li>Detailed digital reports with photos of every finding</li>
+      <li>Evening and weekend appointments</li>
+      <li>Fast turnaround that fits real estate deadlines</li>
+      <li>No repair sales and no service upsells, ever</li>
+    </ul>
   </div>
   <div class="grid">
-    <div class="card">{icon('badge')}<h3>Certified Pool Inspector (CPI)</h3><p>Through the Pool &amp; Hot Tub Alliance.</p></div>
-    <div class="card">{icon('shield')}<h3>Certified Pool &amp; Spa Operator (CPO)</h3><p>Training in water chemistry, circulation and pool safety.</p></div>
+    <img src="/assets/logo-full.jpg" alt="Mize Pool Inspection logo" style="border-radius:16px">
+    <div class="card">{icon('badge')}<h3>Certified Pool Inspector (CPI)</h3><p>Certified through the Pool &amp; Hot Tub Alliance (PHTA).</p></div>
+    <div class="card">{icon('shield')}<h3>Certified Pool &amp; Spa Operator (CPO)</h3><p>Trained in water chemistry, circulation and pool safety.</p></div>
+    <div class="card">{icon('home')}<h3>13 years in the pool industry</h3><p>Cleaning, maintenance, repairs and management.</p></div>
   </div>
 </div></section>
+<section class="alt"><div class="wrap"><h2>Proudly serving</h2><div>{"".join(f'<span class="pill">{a}</span>' for a in AREAS)}</div></div></section>
 {CTA}
 """
 page("/about-us", "About Courtney Mize | Mize Pool Inspection", "Courtney Mize is a CPI and CPO certified pool inspector in Chattanooga with 13+ years in the pool industry.", about)
@@ -460,9 +473,15 @@ findings = [
     ("Leaking pump adapter", "Often a loose fitting, failed seal or old thread sealant."),
     ("Deck settlement", "Separation that points to ground movement under the deck."),
 ]
+def finding_card(i, t, d):
+    img = next((f"/assets/findings/{i:02d}.{e}" for e in ("jpg", "jpeg", "png", "webp") if os.path.exists(os.path.join(ROOT, "assets", "findings", f"{i:02d}.{e}"))), None)
+    pic = f'<img src="{img}" alt="{escape(t)}" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:14px">' if img else ""
+    return f'<div class="card">{pic}<h3 style="margin-top:0">{escape(t)}</h3><p>{escape(d)}</p></div>'
+
+
 find = f"""
 <section class="page-hero"><div class="wrap"><span class="eyebrow">Common findings</span><h1>What we find most often</h1><p>Real issues we see on Chattanooga-area pools, and why they matter to a buyer.</p></div></section>
-<section><div class="wrap grid g3">{"".join(f'<div class="card"><h3 style="margin-top:0">{escape(t)}</h3><p>{escape(d)}</p></div>' for t, d in findings)}</div></section>
+<section><div class="wrap grid g3">{"".join(finding_card(i, t, d) for i, (t, d) in enumerate(findings, 1))}</div></section>
 {CTA}
 """
 page("/common-pool-inspection-findings", "Common Pool Inspection Findings | Mize Pool Inspection", "The most common problems found during pool inspections in the Chattanooga area and why they matter.", find)
