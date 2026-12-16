@@ -20,8 +20,10 @@ AREAS = ["Chattanooga", "Hixson", "Ooltewah", "East Brainerd", "Red Bank", "East
 NAV = [
     ("/", "Home"),
     ("/pool-inspection-services-pricing", "Pricing"),
-    ("/pool-leak-investigation-pressure-testing", "Leak & Pressure Testing"),
+    ("/pool-leak-investigation-pressure-testing", "Leak Testing"),
     ("/commercial-pool-safety-compliance-audits", "Commercial"),
+    ("/common-pool-inspection-findings", "Real Findings"),
+    ("/pool-inspection-faqs-chattanooga-pool-inspection-questions-answered", "FAQs"),
     ("/sample-report", "Sample Report"),
     ("/about-us", "About"),
     ("/contact-us", "Contact"),
@@ -211,6 +213,44 @@ REPORT_MOCK = """<div class="report" aria-hidden="true">
   </div>
 </div>"""
 
+faqs = [
+    ("What's included in a pool inspection?", "The pool's structure and surface, visible mechanical systems, plumbing and circulation, safety items, and how the system performs. You get a digital report with photos, findings and recommendations."),
+    ("Why do homebuyers need a pool inspection?", "A general home inspection usually doesn't cover the pool in depth. A pool inspection catches leaks, structural problems, unsafe or outdated equipment and maintenance issues before closing, while you can still negotiate."),
+    ("How long does it take?", "Most inspections take 60 to 120 minutes. Larger pools, pools with spas and more complex systems take longer."),
+    ("Can you inspect a pool that isn't running?", "Yes. Structure, surface, equipment, plumbing layout and safety features can still be checked, though some circulation and function tests may be limited."),
+    ("Do you test the water?", "Yes. A full water chemistry panel with treatment recommendations is included in the Comprehensive package."),
+    ("Do you check for leaks?", "Yes. The Advanced and Comprehensive packages include water loss monitoring, and a full leak investigation with dye testing and pressure testing is available."),
+    ("How fast do I get my report?", "Within one business day after the inspection is complete and the invoice is paid."),
+    ("What areas do you serve?", "Chattanooga and nearby, including " + ", ".join(AREAS[1:]) + "."),
+    ("Are you certified?", "Yes. Certified Pool Inspector (CPI) and Certified Pool & Spa Operator (CPO), with more than 13 years in the pool industry."),
+    ("Do you do repairs?", "No, and that's on purpose. We're independent, so our findings are never a sales pitch."),
+]
+
+findings = [
+    ("Cracked main drain cover", "Weakens suction protection. Should be replaced right away."),
+    ("Exposed electrical conduit", "Leaves wiring unprotected. Needs a qualified electrician."),
+    ("Cracked skimmer housing", "Lets water escape behind the shell, a common source of water loss."),
+    ("Cracked filter housing", "Can leak or fail under pressure. Often needs replacement."),
+    ("Leaking pump housing", "Wastes water and lowers system efficiency."),
+    ("Damaged ladder step", "A trip and fall hazard getting in or out."),
+    ("Rusted diving board hardware", "Can weaken the board's supports. Needs a safety check."),
+    ("Low water level", "Hurts skimmer performance and can point to a leak."),
+    ("Liner pulling from the track", "Vinyl liners can come loose from the coping over time."),
+    ("Cracked pump union", "A common leak point at the equipment pad."),
+    ("Tile line grout failure", "Lets water behind the structure and adds to water loss."),
+    ("Structural crack in the shell", "Can cause water loss and may signal movement."),
+    ("Swollen pressure-side plumbing", "Usually from a pump running dry and overheating."),
+    ("Depression in the liner floor", "May mean washout or settling under the liner."),
+    ("Leaking pump adapter", "Often a loose fitting, failed seal or old thread sealant."),
+    ("Deck settlement", "Separation that points to ground movement under the deck."),
+]
+
+def finding_card(i, t, d):
+    img = next((f"/assets/findings/{i:02d}.{e}" for e in ("jpg", "jpeg", "png", "webp") if os.path.exists(os.path.join(ROOT, "assets", "findings", f"{i:02d}.{e}"))), None)
+    pic = f'<img src="{img}" alt="{escape(t)}" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:14px">' if img else ""
+    return f'<div class="card">{pic}<h3 style="margin-top:0">{escape(t)}</h3><p>{escape(d)}</p></div>'
+
+
 # ---------- Home ----------
 why = [
     ("badge", "Certified and experienced", "Certified Pool Inspector (CPI) and Certified Pool & Spa Operator (CPO), with more than 13 years working on pools."),
@@ -309,6 +349,21 @@ home = f"""
     </div>
   </div>
 </section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="section-head center"><span class="eyebrow" style="color:var(--blue)">Real inspection findings</span><h2>What we find on Chattanooga pools</h2><p class="sub">Actual problems from our inspections, and why they matter to a buyer.</p></div>
+    <div class="grid g3">{"".join(finding_card(i, t, d) for i, (t, d) in list(enumerate(findings, 1))[:6])}</div>
+    <p style="text-align:center;margin-top:24px"><a class="btn btn-line" href="/common-pool-inspection-findings">See all 16 findings</a></p>
+  </div>
+</section>
+<section>
+  <div class="wrap" style="max-width:820px">
+    <div class="section-head center"><span class="eyebrow" style="color:var(--blue)">FAQs</span><h2>Common questions</h2></div>
+    {"".join(f'<details><summary>{escape(q)}</summary><p>{escape(a)}</p></details>' for q, a in faqs[:5])}
+    <p style="text-align:center;margin-top:24px"><a class="btn btn-line" href="/pool-inspection-faqs-chattanooga-pool-inspection-questions-answered">See all FAQs</a></p>
+  </div>
+</section>
 {CTA}
 """
 page("/", "Pool Inspection Chattanooga TN | Mize Pool Inspection", "Independent pool and spa inspections in Chattanooga, TN for homebuyers, homeowners and agents. CPI & CPO certified, 13+ years experience, photo reports in one business day.", home, BUSINESS)
@@ -393,6 +448,8 @@ sample = f"""
 page("/sample-report", "Sample Pool Inspection Report | Mize Pool Inspection", "See a sample Mize Pool Inspection report: photos, ratings for every component and a clear summary.", sample)
 
 # ---------- About ----------
+HAS_ME = os.path.exists(os.path.join(ROOT, "assets", "courtney.jpg"))
+ABOUT_PIC = ('<img src="/assets/courtney.jpg" alt="Courtney Mize, owner of Mize Pool Inspection" style="border-radius:16px;width:100%;aspect-ratio:4/5;object-fit:cover">' if HAS_ME else '<img src="/assets/logo-full.jpg" alt="Mize Pool Inspection logo" style="border-radius:16px">')
 about = f"""
 <section class="page-hero"><div class="wrap"><span class="eyebrow">Our story</span><h1>Hi, I'm Courtney Mize.</h1><p>Owner and lead inspector of Mize Pool Inspection, a locally owned company in Chattanooga, Tennessee.</p></div></section>
 <section><div class="wrap split">
@@ -410,7 +467,7 @@ about = f"""
     </ul>
   </div>
   <div class="grid">
-    <img src="/assets/logo-full.jpg" alt="Mize Pool Inspection logo" style="border-radius:16px">
+    {ABOUT_PIC}
     <div class="card">{icon('badge')}<h3>Certified Pool Inspector (CPI)</h3><p>Certified through the Pool &amp; Hot Tub Alliance (PHTA).</p></div>
     <div class="card">{icon('shield')}<h3>Certified Pool &amp; Spa Operator (CPO)</h3><p>Trained in water chemistry, circulation and pool safety.</p></div>
     <div class="card">{icon('home')}<h3>13 years in the pool industry</h3><p>Cleaning, maintenance, repairs and management.</p></div>
@@ -434,18 +491,6 @@ contact = f"""
 page("/contact-us", "Contact | Mize Pool Inspection Chattanooga", "Book a pool inspection in Chattanooga, TN. Call or text (423) 619-9310.", contact)
 
 # ---------- FAQs ----------
-faqs = [
-    ("What's included in a pool inspection?", "The pool's structure and surface, visible mechanical systems, plumbing and circulation, safety items, and how the system performs. You get a digital report with photos, findings and recommendations."),
-    ("Why do homebuyers need a pool inspection?", "A general home inspection usually doesn't cover the pool in depth. A pool inspection catches leaks, structural problems, unsafe or outdated equipment and maintenance issues before closing, while you can still negotiate."),
-    ("How long does it take?", "Most inspections take 60 to 120 minutes. Larger pools, pools with spas and more complex systems take longer."),
-    ("Can you inspect a pool that isn't running?", "Yes. Structure, surface, equipment, plumbing layout and safety features can still be checked, though some circulation and function tests may be limited."),
-    ("Do you test the water?", "Yes. A full water chemistry panel with treatment recommendations is included in the Comprehensive package."),
-    ("Do you check for leaks?", "Yes. The Advanced and Comprehensive packages include water loss monitoring, and a full leak investigation with dye testing and pressure testing is available."),
-    ("How fast do I get my report?", "Within one business day after the inspection is complete and the invoice is paid."),
-    ("What areas do you serve?", "Chattanooga and nearby, including " + ", ".join(AREAS[1:]) + "."),
-    ("Are you certified?", "Yes. Certified Pool Inspector (CPI) and Certified Pool & Spa Operator (CPO), with more than 13 years in the pool industry."),
-    ("Do you do repairs?", "No, and that's on purpose. We're independent, so our findings are never a sales pitch."),
-]
 faq_schema = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]}
 faq = f"""
 <section class="page-hero"><div class="wrap"><span class="eyebrow">FAQs</span><h1>Pool inspection questions, answered</h1></div></section>
@@ -455,30 +500,6 @@ faq = f"""
 page("/pool-inspection-faqs-chattanooga-pool-inspection-questions-answered", "Pool Inspection FAQs Chattanooga | Mize Pool Inspection", "Answers about pool inspections in Chattanooga: what's included, how long it takes, leak checks, water testing and reports.", faq, faq_schema)
 
 # ---------- Findings ----------
-findings = [
-    ("Cracked main drain cover", "Weakens suction protection. Should be replaced right away."),
-    ("Exposed electrical conduit", "Leaves wiring unprotected. Needs a qualified electrician."),
-    ("Cracked skimmer housing", "Lets water escape behind the shell, a common source of water loss."),
-    ("Cracked filter housing", "Can leak or fail under pressure. Often needs replacement."),
-    ("Leaking pump housing", "Wastes water and lowers system efficiency."),
-    ("Damaged ladder step", "A trip and fall hazard getting in or out."),
-    ("Rusted diving board hardware", "Can weaken the board's supports. Needs a safety check."),
-    ("Low water level", "Hurts skimmer performance and can point to a leak."),
-    ("Liner pulling from the track", "Vinyl liners can come loose from the coping over time."),
-    ("Cracked pump union", "A common leak point at the equipment pad."),
-    ("Tile line grout failure", "Lets water behind the structure and adds to water loss."),
-    ("Structural crack in the shell", "Can cause water loss and may signal movement."),
-    ("Swollen pressure-side plumbing", "Usually from a pump running dry and overheating."),
-    ("Depression in the liner floor", "May mean washout or settling under the liner."),
-    ("Leaking pump adapter", "Often a loose fitting, failed seal or old thread sealant."),
-    ("Deck settlement", "Separation that points to ground movement under the deck."),
-]
-def finding_card(i, t, d):
-    img = next((f"/assets/findings/{i:02d}.{e}" for e in ("jpg", "jpeg", "png", "webp") if os.path.exists(os.path.join(ROOT, "assets", "findings", f"{i:02d}.{e}"))), None)
-    pic = f'<img src="{img}" alt="{escape(t)}" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:14px">' if img else ""
-    return f'<div class="card">{pic}<h3 style="margin-top:0">{escape(t)}</h3><p>{escape(d)}</p></div>'
-
-
 find = f"""
 <section class="page-hero"><div class="wrap"><span class="eyebrow">Common findings</span><h1>What we find most often</h1><p>Real issues we see on Chattanooga-area pools, and why they matter to a buyer.</p></div></section>
 <section><div class="wrap grid g3">{"".join(finding_card(i, t, d) for i, (t, d) in enumerate(findings, 1))}</div></section>

@@ -39,7 +39,7 @@ a { color: var(--blue); }
 .nav a:hover, .nav a[aria-current="page"] { background: var(--blue-soft); }
 .nav .btn { margin-left: 6px; }
 .menu-btn { display: none; margin-left: auto; background: none; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-weight: 700; color: var(--navy); }
-@media (max-width: 920px) {
+@media (max-width: 1240px) {
   .menu-btn { display: block; }
   .nav { display: none; position: absolute; top: 68px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; padding: 8px 16px 16px; }
   .nav.open { display: flex; }
@@ -201,3 +201,12 @@ h1, h2 { font-weight: 600; }
 .cta-band { border: 1px solid #22344b; background: radial-gradient(600px 240px at 90% 0%, rgba(93,123,233,.25), transparent 70%), #0c131d; }
 footer { border-top: 1px solid #1c2a3c; }
 .footer-logo { width: 190px; border-radius: 10px; margin-bottom: 14px; }
+@media (max-width: 1240px) {
+  .nav { background: #0c131d; border-bottom: 1px solid #1c2a3c; box-shadow: 0 18px 30px rgba(0,0,0,.35); }
+  .nav a { color: #e6edf5; border-radius: 10px; }
+  .nav a[aria-current="page"] { background: #17243a; color: #21e3da; }
+  .nav a.btn-primary { color: #0c131d; }
+}
+.top .wrap { max-width: 1320px; }
+.nav a, .brand-name { white-space: nowrap; }
+@media (min-width: 1241px) { .nav { gap: 2px; } .nav a { padding: 8px 9px; font-size: 14px; } .nav a[href="/"] { display: none; } }
