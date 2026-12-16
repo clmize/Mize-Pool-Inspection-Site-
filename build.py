@@ -233,7 +233,7 @@ faqs = [
     ("Do you test the pool water?", "Yes. Professional water chemistry analysis is included in our Comprehensive Inspection package. We test key chemical levels to identify sanitation issues, pH imbalance, scaling risk or unsafe water conditions that could affect swimmers or equipment health. Clear treatment recommendations are provided when needed."),
     ("Do you check for leaks?", "Yes. We offer pool leak investigation services designed to determine whether a pool may be losing water and identify potential leak sources. Our process includes digital water loss monitoring and dye testing of common structural leak locations, such as skimmers, return fittings, light niches, tile lines and other pool penetrations where a significant percentage of leaks occur. If findings suggest the issue may be within the plumbing system, additional testing such as pressure testing can be performed to isolate and confirm potential underground leaks."),
     ("What areas do you service?", "We proudly provide professional pool inspection services throughout Chattanooga, Hixson, Ooltewah, East Brainerd, Red Bank, Soddy-Daisy, Signal Mountain, Lookout Mountain, East Ridge, Cleveland and North Georgia."),
-    ("How fast will I receive my pool inspection report?", "Your detailed digital inspection report is delivered within one business day of the completed inspection and invoice payment."),
+    ("How fast will I receive my pool inspection report?", "As soon as your invoice is paid. Your detailed digital report unlocks automatically the moment payment goes through. No waiting on an email, no delays."),
     ("How do I schedule a pool inspection?", "Scheduling is simple. You can book directly through our website, call, or send a text message for fast communication. Email inquiries are also welcome. We provide prompt scheduling, clear communication and dependable service for homeowners, buyers, sellers and real estate professionals throughout the Chattanooga area."),
     ("Are you certified?", "Yes. Our inspectors are CPI (Certified Pool Inspector) and CPO (Certified Pool & Spa Operator) certified and bring over 13 years of professional pool industry experience to every pool inspection."),
 ]
@@ -293,6 +293,7 @@ home = f"""
       <h3>Every inspection includes</h3>
       <ul>
         <li>✓ Detailed digital report with photos</li>
+        <li>✓ Report unlocks instantly when you pay</li>
         <li>✓ Structure, surface, deck and tile</li>
         <li>✓ Pumps, filters, heaters and automation</li>
         <li>✓ Safety, bonding and drain covers</li>
@@ -383,7 +384,7 @@ home = f"""
         <li>Flexible scheduling, including weekends &amp; evenings</li>
         <li>Clear, photo-documented digital reports</li>
         <li>Independent inspections (no repair sales)</li>
-        <li>Fast turnaround times</li>
+        <li>Fast turnaround: report unlocks the moment the invoice is paid</li>
         <li>Service throughout Hamilton County and surrounding areas</li>
       </ul>
       <p class="note">Built to support your timeline and keep transactions moving forward.</p>
@@ -409,7 +410,7 @@ home = f"""
 </section>
 {CTA}
 """
-page("/", "Pool Inspection Chattanooga TN | Mize Pool Inspection", "Professional pool and spa inspections in Chattanooga, TN for homebuyers, homeowners and agents. CPI & CPO certified, 13+ years experience, photo reports in one business day.", home, BUSINESS)
+page("/", "Pool Inspection Chattanooga TN | Mize Pool Inspection", "Professional pool and spa inspections in Chattanooga, TN for homebuyers, homeowners and agents. CPI & CPO certified, 13+ years experience, photo reports that unlock the moment you pay.", home, BUSINESS)
 
 # ---------- Pricing ----------
 pkg = [
@@ -531,7 +532,7 @@ sample_body = (
     else f"""<div class="split"><div>{REPORT_MOCK}</div><div><h2>Want to see a full report?</h2><p class="sub">Call, text or email and we'll send you a complete sample report.</p></div></div>"""
 )
 sample = f"""
-<section class="page-hero"><div class="wrap"><span class="eyebrow">Sample report</span><h1>See what you'll get</h1><p>Every finding photographed and rated, with a plain-English summary up front. Delivered within one business day, built with PoolVerse, the inspection software Courtney created.</p></div></section>
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Sample report</span><h1>See what you'll get</h1><p>Every finding photographed and rated, with a plain-English summary up front. Your report unlocks automatically the moment you pay, built with PoolVerse, the inspection software Courtney created.</p></div></section>
 <section><div class="wrap">{sample_body}</div></section>
 {CTA}
 """
@@ -575,7 +576,7 @@ about = f"""
       <li>Every finding photographed, rated and explained in plain English</li>
       <li>Equipment identified with age and expected lifespan</li>
       <li>Leak test results and water chemistry in one report</li>
-      <li>Your report within one business day</li>
+      <li>Your report unlocks automatically the moment you pay</li>
     </ul>
     <p style="margin-top:18px"><a class="btn btn-primary" href="/sample-report">See a sample report</a> <a class="btn btn-line" href="https://www.poolversepro.com" target="_blank" rel="noopener">Visit PoolVerse</a></p>
   </div>
