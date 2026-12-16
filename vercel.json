@@ -11,11 +11,6 @@
       "source": "/book",
       "destination": "/contact-us",
       "permanent": false
-    },
-    {
-      "source": "/common-pool-inspection-findings",
-      "destination": "/",
-      "permanent": false
     }
   ],
   "headers": [
