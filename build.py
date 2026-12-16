@@ -563,19 +563,20 @@ about = f"""
     <figure class="cert">{photo(IMG + "cert-cpo.jpg", "Certified Pool & Spa Operator certificate for Courtney Mize", "16/9", "object-fit:contain;background:#fff")}<figcaption><strong>CPO</strong> · Certified Pool &amp; Spa Operator</figcaption></figure>
   </div>
 </div></section>
-<section class="dark"><div class="wrap split">
+<section class="pv"><div class="wrap split">
   <div>
-    <span class="eyebrow">13 years of know-how, built into every report</span>
+    <span class="eyebrow" style="color:var(--blue)">Introducing</span>
+    <div class="pv-brand"><img src="/assets/img/poolverse-logo.png" alt="PoolVerse logo" width="76" height="76"><div><strong>PoolVerse</strong><span>Pool inspection software, built by Courtney Mize</span></div></div>
     <h2>The software is mine. The expertise behind it is too.</h2>
-    <p>Software doesn't inspect a pool. Experience does. I built <strong>PoolVerse</strong> to capture the way I inspect after 13 years of cleaning, repairing and managing pools: what to check, in what order, and what a problem really means for the buyer.</p>
-    <p style="margin-top:12px">I'm the one on site with my hands on the equipment, running the leak tests and making the calls. PoolVerse lets me deliver it clearly and fast:</p>
-    <ul class="checks light" style="margin-top:14px">
+    <p class="sub">Software doesn't inspect a pool. Experience does. I built <strong>PoolVerse</strong> to capture the way I inspect after 13 years of cleaning, repairing and managing pools: what to check, in what order, and what a problem really means for the buyer.</p>
+    <p class="sub" style="margin-top:12px">I'm the one on site with my hands on the equipment, running the leak tests and making the calls. PoolVerse lets me deliver it clearly and fast:</p>
+    <ul class="checks" style="margin-top:14px">
       <li>Every finding photographed, rated and explained in plain English</li>
       <li>Equipment identified with age and expected lifespan</li>
       <li>Leak test results and water chemistry in one report</li>
       <li>Your report within one business day</li>
     </ul>
-    <p style="margin-top:18px"><a class="btn btn-gold" href="/sample-report">See a sample report</a> <a class="btn btn-ghost" href="https://www.poolversepro.com" target="_blank" rel="noopener">Learn about PoolVerse</a></p>
+    <p style="margin-top:18px"><a class="btn btn-primary" href="/sample-report">See a sample report</a> <a class="btn btn-line" href="https://www.poolversepro.com" target="_blank" rel="noopener">Visit PoolVerse</a></p>
   </div>
   <div>{REPORT_MOCK}</div>
 </div></section>

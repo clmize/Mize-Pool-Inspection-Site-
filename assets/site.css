@@ -238,3 +238,8 @@ section.dark .section-head .eyebrow { color: #21e3da; }
 .review .stars { color: #f5b301; font-size: 20px; letter-spacing: 2px; }
 .review blockquote { margin: 0; font-size: 17px; line-height: 1.6; color: var(--ink); }
 .review figcaption { font-size: 14px; color: var(--muted); }
+.pv { background: linear-gradient(180deg, #f3f8fb 0%, #fff 100%); }
+.pv-brand { display: flex; align-items: center; gap: 16px; margin: 10px 0 18px; }
+.pv-brand img { border-radius: 18px; box-shadow: 0 10px 24px rgba(12,19,29,.25); flex: none; }
+.pv-brand strong { display: block; font-family: var(--cond); font-stretch: condensed; font-size: 34px; line-height: 1; color: var(--navy); letter-spacing: .01em; }
+.pv-brand span { display: block; color: var(--muted); font-size: 14px; margin-top: 4px; }
