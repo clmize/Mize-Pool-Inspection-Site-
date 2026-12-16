@@ -22,7 +22,6 @@ NAV = [
     ("/pool-inspection-services-pricing", "Pricing"),
     ("/pool-leak-investigation-pressure-testing", "Leak Testing"),
     ("/commercial-pool-safety-compliance-audits", "Commercial"),
-    ("/common-pool-inspection-findings", "Real Findings"),
     ("/pool-inspection-faqs-chattanooga-pool-inspection-questions-answered", "FAQs"),
     ("/sample-report", "Sample Report"),
     ("/about-us", "About"),
@@ -110,7 +109,6 @@ def page(path, title, desc, body, schema=None):
       <div>
         <h4>More</h4>
         <ul>
-          <li><a href="/common-pool-inspection-findings">Common findings</a></li>
           <li><a href="/pool-inspection-faqs-chattanooga-pool-inspection-questions-answered">FAQs</a></li>
           <li><a href="/about-us">About Courtney</a></li>
           <li><a href="/contact-us">Contact</a></li>
@@ -350,13 +348,6 @@ home = f"""
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap">
-    <div class="section-head center"><span class="eyebrow" style="color:var(--blue)">Real inspection findings</span><h2>What we find on Chattanooga pools</h2><p class="sub">Actual problems from our inspections, and why they matter to a buyer.</p></div>
-    <div class="grid g3">{"".join(finding_card(i, t, d) for i, (t, d) in list(enumerate(findings, 1))[:6])}</div>
-    <p style="text-align:center;margin-top:24px"><a class="btn btn-line" href="/common-pool-inspection-findings">See all 16 findings</a></p>
-  </div>
-</section>
 <section>
   <div class="wrap" style="max-width:820px">
     <div class="section-head center"><span class="eyebrow" style="color:var(--blue)">FAQs</span><h2>Common questions</h2></div>
