@@ -233,3 +233,8 @@ section.dark .section-head .eyebrow { color: #21e3da; }
 .cert figcaption { text-align: center; margin-top: 12px; color: #d5deea; }
 .g2 { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 620px) { .g2 { grid-template-columns: 1fr; } }
+.reviews { padding: 56px 0; background: var(--bg); }
+.review { margin: 0; display: flex; flex-direction: column; gap: 12px; }
+.review .stars { color: #f5b301; font-size: 20px; letter-spacing: 2px; }
+.review blockquote { margin: 0; font-size: 17px; line-height: 1.6; color: var(--ink); }
+.review figcaption { font-size: 14px; color: var(--muted); }

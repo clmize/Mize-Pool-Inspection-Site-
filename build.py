@@ -267,6 +267,16 @@ def faq_list(items):
 
 AREA_PILLS = "".join(f'<span class="pill">{a}</span>' for a in AREAS)
 
+
+REVIEWS = [
+    ("Grant O.", "5 months ago", "Had Mize do an inspection for a home I am purchasing - they were very easy to work with, gave a detailed report quickly. Definitely would call them back."),
+    ("Lisa T.", "9 months ago", "Courtney was quick to respond to messages. We were very pleased with her pool inspection. She immediately sent the report! I would recommend Mize Pool for any pool concerns and inspections!"),
+]
+REVIEWS_HTML = f"""<section class="reviews"><div class="wrap">
+  <div class="section-head center"><span class="eyebrow" style="color:var(--blue)">Reviews</span><h2>What clients say</h2></div>
+  <div class="grid g2">{"".join(f'<figure class="card review"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“{escape(t)}”</blockquote><figcaption><strong>{escape(n)}</strong> · Google review · {escape(w)}</figcaption></figure>' for n, w, t in REVIEWS)}</div>
+</div></section>"""
+
 # ---------- Home ----------
 home = f"""
 <section class="hero hero-photo" style="--bg:url('{IMG}pool-hero.jpg')">
@@ -291,6 +301,7 @@ home = f"""
   </div>
 </section>
 
+{REVIEWS_HTML}
 <section>
   <div class="wrap split">
     <div>
