@@ -75,7 +75,9 @@ def page(path, title, desc, body, schema=None):
 <meta property="og:type" content="website">
 {'<meta property="og:image" content="' + SITE + '/assets/logo.png">' if HAS_LOGO else ''}
 <meta name="theme-color" content="#0c131d">
-<link rel="icon" href="{'/assets/favicon.png' if HAS_LOGO else '/assets/favicon.svg'}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Saira+Condensed:wght@300;400;500;600;700&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v={CSS_V}">
